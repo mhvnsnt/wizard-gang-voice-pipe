@@ -1,0 +1,89 @@
+name: Voice Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        description: "Character to render"
+        required: true
+        type: choice
+        options:
+          - static
+          - cipher
+          - aaron-ruben
+      text:
+        description: "Line to speak"
+        required: true
+        type: string
+      exaggeration:
+        description: "Exaggeration factor (blank = character default)"
+        required: false
+        type: string
+        default: ""
+      cfg_weight:
+        description: "CFG weight (blank = character default)"
+        required: false
+        type: string
+        default: ""
+      label:
+        description: "Output label (used in artifact filename)"
+        required: false
+        type: string
+        default: "take1"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ hashFiles('requirements.txt') }}
+
+      - name: Cache HuggingFace model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-model-v1
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Render voice line
+        run: |
+          ARGS="--character ${{ inputs.character }} --text ${{ inputs.text }} --out output/${{ inputs.character }}-${{ inputs.label }}.wav"
+          if [ -n "${{ inputs.exaggeration }}" ]; then
+            ARGS="$ARGS --exaggeration ${{ inputs.exaggeration }}"
+          fi
+          if [ -n "${{ inputs.cfg_weight }}" ]; then
+            ARGS="$ARGS --cfg-weight ${{ inputs.cfg_weight }}"
+          fi
+          python scripts/render_voice.py $ARGS
+
+      - name: Convert to MP3
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          for f in output/*.wav; do
+            ffmpeg -y -v error -i "$f" -codec:a libmp3lame -b:a 192k "${f%.wav}.mp3"
+          done
+          ls -lh output/
+
+      - name: Upload voice artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ inputs.character }}-${{ inputs.label }}
+          path: output/
+          retention-days: 30
