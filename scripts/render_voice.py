@@ -62,11 +62,13 @@ def main():
         sys.exit(1)
 
     # Workaround: perth watermarker is broken in some versions
-    # Mock it before chatterbox imports to avoid the TypeError
+    # Mock it with a no-op that has apply_watermark method
     import sys
     from unittest.mock import MagicMock
+    mock_wm = MagicMock()
+    mock_wm.apply_watermark.side_effect = lambda wav, sample_rate=None, **kw: wav
     mock_perth = MagicMock()
-    mock_perth.PerthImplicitWatermarker.return_value = None
+    mock_perth.PerthImplicitWatermarker.return_value = mock_wm
     sys.modules['perth'] = mock_perth
     
     from chatterbox.tts import ChatterboxTTS
