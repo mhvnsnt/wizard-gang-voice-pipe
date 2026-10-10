@@ -30,6 +30,9 @@ on:
         required: false
         type: string
         default: "take1"
+  push:
+    paths:
+      - "render-queue.json"
 
 jobs:
   render:
@@ -64,12 +67,26 @@ jobs:
 
       - name: Render voice line
         run: |
-          ARGS="--character ${{ inputs.character }} --text ${{ inputs.text }} --out output/${{ inputs.character }}-${{ inputs.label }}.wav"
-          if [ -n "${{ inputs.exaggeration }}" ]; then
-            ARGS="$ARGS --exaggeration ${{ inputs.exaggeration }}"
+          # Support both workflow_dispatch inputs and push-triggered queue file
+          if [ "${{ github.event_name }}" = "push" ]; then
+            CHARACTER=$(jq -r '.character' render-queue.json)
+            TEXT=$(jq -r '.text' render-queue.json)
+            LABEL=$(jq -r '.label // "take1"' render-queue.json)
+            EXAG=$(jq -r '.exaggeration // ""' render-queue.json)
+            CFGW=$(jq -r '.cfg_weight // ""' render-queue.json)
+          else
+            CHARACTER="${{ inputs.character }}"
+            TEXT="${{ inputs.text }}"
+            LABEL="${{ inputs.label }}"
+            EXAG="${{ inputs.exaggeration }}"
+            CFGW="${{ inputs.cfg_weight }}"
           fi
-          if [ -n "${{ inputs.cfg_weight }}" ]; then
-            ARGS="$ARGS --cfg-weight ${{ inputs.cfg_weight }}"
+          ARGS="--character $CHARACTER --text \"$TEXT\" --out output/${CHARACTER}-${LABEL}.wav"
+          if [ -n "$EXAG" ]; then
+            ARGS="$ARGS --exaggeration $EXAG"
+          fi
+          if [ -n "$CFGW" ]; then
+            ARGS="$ARGS --cfg-weight $CFGW"
           fi
           python scripts/render_voice.py $ARGS
 
@@ -84,6 +101,6 @@ jobs:
       - name: Upload voice artifact
         uses: actions/upload-artifact@v4
         with:
-          name: voice-${{ inputs.character }}-${{ inputs.label }}
+          name: voice-render-${{ github.run_number }}
           path: output/
           retention-days: 30
