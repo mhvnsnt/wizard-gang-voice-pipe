@@ -81,14 +81,15 @@ jobs:
             EXAG="${{ inputs.exaggeration }}"
             CFGW="${{ inputs.cfg_weight }}"
           fi
-          ARGS="--character $CHARACTER --text \"$TEXT\" --out output/${CHARACTER}-${LABEL}.wav"
+          mkdir -p output
+          CMD=(python scripts/render_voice.py --character "$CHARACTER" --text "$TEXT" --out "output/${CHARACTER}-${LABEL}.wav")
           if [ -n "$EXAG" ]; then
-            ARGS="$ARGS --exaggeration $EXAG"
+            CMD+=(--exaggeration "$EXAG")
           fi
           if [ -n "$CFGW" ]; then
-            ARGS="$ARGS --cfg-weight $CFGW"
+            CMD+=(--cfg-weight "$CFGW")
           fi
-          python scripts/render_voice.py $ARGS
+          "${CMD[@]}"
 
       - name: Convert to MP3
         run: |
