@@ -13,6 +13,7 @@ Characters and their reference audio:
     static      - Enzo Amore gruff ref (refs/static-ref.wav)
     cipher      - Lio Rush feral ref (refs/cipher-ref.wav)
     aaron-ruben - William Carlin podcast ref (refs/aaron-ruben-ref.m4a)
+    narrator    - Bill $aber VO ref (refs/billsaber-ref.wav)
 
 Model weights download automatically from HuggingFace (ResembleAI/chatterbox)
 on first run (~3.5GB). Cached in ~/.cache/huggingface for subsequent runs.
@@ -30,6 +31,7 @@ CHARACTER_REFS = {
     "static": REPO_ROOT / "refs" / "static-ref.wav",
     "cipher": REPO_ROOT / "refs" / "cipher-ref.wav",
     "aaron-ruben": REPO_ROOT / "refs" / "aaron-ruben-ref.m4a",
+    "narrator": REPO_ROOT / "refs" / "billsaber-ref.wav",
 }
 
 # Default render params per character (tuned by owner)
@@ -37,6 +39,7 @@ CHARACTER_DEFAULTS = {
     "static": {"exaggeration": 0.70, "cfg_weight": 0.5},
     "cipher": {"exaggeration": 0.85, "cfg_weight": 0.5},
     "aaron-ruben": {"exaggeration": 0.50, "cfg_weight": 0.5},
+    "narrator": {"exaggeration": 0.50, "cfg_weight": 0.7},
 }
 
 

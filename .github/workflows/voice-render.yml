@@ -11,6 +11,7 @@ on:
           - static
           - cipher
           - aaron-ruben
+          - narrator
       text:
         description: "Line to speak"
         required: true
