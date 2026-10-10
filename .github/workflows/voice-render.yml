@@ -65,31 +65,46 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Render voice line
+      - name: Render voice line(s)
         run: |
           # Support both workflow_dispatch inputs and push-triggered queue file
+          # Queue file supports single-line format OR batch format with "lines" array
+          mkdir -p output
           if [ "${{ github.event_name }}" = "push" ]; then
             CHARACTER=$(jq -r '.character' render-queue.json)
-            TEXT=$(jq -r '.text' render-queue.json)
-            LABEL=$(jq -r '.label // "take1"' render-queue.json)
             EXAG=$(jq -r '.exaggeration // ""' render-queue.json)
             CFGW=$(jq -r '.cfg_weight // ""' render-queue.json)
+            HAS_BATCH=$(jq -r 'has("lines")' render-queue.json)
+            if [ "$HAS_BATCH" = "true" ]; then
+              echo "Batch mode: rendering $(jq '.lines | length' render-queue.json) lines"
+              jq -c '.lines[]' render-queue.json | while read -r line; do
+                LABEL=$(echo "$line" | jq -r '.label')
+                TEXT=$(echo "$line" | jq -r '.text')
+                echo "Rendering: $LABEL"
+                CMD=(python scripts/render_voice.py --character "$CHARACTER" --text "$TEXT" --out "output/${CHARACTER}-${LABEL}.wav")
+                if [ -n "$EXAG" ]; then CMD+=(--exaggeration "$EXAG"); fi
+                if [ -n "$CFGW" ]; then CMD+=(--cfg-weight "$CFGW"); fi
+                "${CMD[@]}" || echo "FAILED: $LABEL (continuing)"
+              done
+            else
+              TEXT=$(jq -r '.text' render-queue.json)
+              LABEL=$(jq -r '.label // "take1"' render-queue.json)
+              CMD=(python scripts/render_voice.py --character "$CHARACTER" --text "$TEXT" --out "output/${CHARACTER}-${LABEL}.wav")
+              if [ -n "$EXAG" ]; then CMD+=(--exaggeration "$EXAG"); fi
+              if [ -n "$CFGW" ]; then CMD+=(--cfg-weight "$CFGW"); fi
+              "${CMD[@]}"
+            fi
           else
             CHARACTER="${{ inputs.character }}"
             TEXT="${{ inputs.text }}"
             LABEL="${{ inputs.label }}"
             EXAG="${{ inputs.exaggeration }}"
             CFGW="${{ inputs.cfg_weight }}"
+            CMD=(python scripts/render_voice.py --character "$CHARACTER" --text "$TEXT" --out "output/${CHARACTER}-${LABEL}.wav")
+            if [ -n "$EXAG" ]; then CMD+=(--exaggeration "$EXAG"); fi
+            if [ -n "$CFGW" ]; then CMD+=(--cfg-weight "$CFGW"); fi
+            "${CMD[@]}"
           fi
-          mkdir -p output
-          CMD=(python scripts/render_voice.py --character "$CHARACTER" --text "$TEXT" --out "output/${CHARACTER}-${LABEL}.wav")
-          if [ -n "$EXAG" ]; then
-            CMD+=(--exaggeration "$EXAG")
-          fi
-          if [ -n "$CFGW" ]; then
-            CMD+=(--cfg-weight "$CFGW")
-          fi
-          "${CMD[@]}"
 
       - name: Convert to MP3
         run: |
