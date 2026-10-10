@@ -61,6 +61,14 @@ def main():
         print(f"FATAL: missing reference audio: {ref}", file=sys.stderr)
         sys.exit(1)
 
+    # Workaround: perth watermarker is broken in some versions
+    # Mock it before chatterbox imports to avoid the TypeError
+    import sys
+    from unittest.mock import MagicMock
+    mock_perth = MagicMock()
+    mock_perth.PerthImplicitWatermarker.return_value = None
+    sys.modules['perth'] = mock_perth
+    
     from chatterbox.tts import ChatterboxTTS
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
