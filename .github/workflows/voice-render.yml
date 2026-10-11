@@ -12,6 +12,7 @@ on:
           - cipher
           - aaron-ruben
           - narrator
+          - onyx
       text:
         description: "Line to speak"
         required: true

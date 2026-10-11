@@ -14,6 +14,7 @@ Characters and their reference audio:
     cipher      - Lio Rush feral ref (refs/cipher-ref.wav)
     aaron-ruben - William Carlin podcast ref (refs/aaron-ruben-ref.m4a)
     narrator    - Bill $aber VO ref (refs/billsaber-ref.wav)
+    onyx        - TEMP soft-spoken young woman ref (refs/onyx-ref.wav, CREMA-D 1073)
 
 Model weights download automatically from HuggingFace (ResembleAI/chatterbox)
 on first run (~3.5GB). Cached in ~/.cache/huggingface for subsequent runs.
@@ -32,6 +33,7 @@ CHARACTER_REFS = {
     "cipher": REPO_ROOT / "refs" / "cipher-ref.wav",
     "aaron-ruben": REPO_ROOT / "refs" / "aaron-ruben-ref.m4a",
     "narrator": REPO_ROOT / "refs" / "billsaber-ref.wav",
+    "onyx": REPO_ROOT / "refs" / "onyx-ref.wav",
 }
 
 # Default render params per character (tuned by owner)
@@ -40,6 +42,7 @@ CHARACTER_DEFAULTS = {
     "cipher": {"exaggeration": 0.85, "cfg_weight": 0.5},
     "aaron-ruben": {"exaggeration": 0.50, "cfg_weight": 0.5},
     "narrator": {"exaggeration": 0.50, "cfg_weight": 0.7},
+    "onyx": {"exaggeration": 0.35, "cfg_weight": 0.5},
 }
 
 
