@@ -1,7 +1,7 @@
 {
-  "character": "narrator",
-  "exaggeration": 0.5,
-  "cfg_weight": 0.7,
-  "label": "n2",
-  "text": "Nothing was resolved."
+  "character": "cipher",
+  "text": "Money? What's money? Paper? You want me to take the paper? Why? I don't need paper. The rain doesn't take paper. He sees you. Keep your paper. KEEP IT!",
+  "label": "c4-money",
+  "exaggeration": "0.70",
+  "cfg_weight": "0.5"
 }
