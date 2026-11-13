@@ -1,0 +1,103 @@
+{
+ "gate": "wizard-gang-publish-qc",
+ "inputs": [
+  "/home/hatch/workspace/voice-delivery/static-heyyo-final.mp4"
+ ],
+ "sha256": {
+  "/home/hatch/workspace/voice-delivery/static-heyyo-final.mp4": "c643e842c7fa84258a572ddc5d30e612bacb508f1376a80a877a07f5a998b78b"
+ },
+ "checks": [
+  {
+   "check": "format-video",
+   "status": "PASS",
+   "detail": "mp4/h264 960x960 8.5s"
+  },
+  {
+   "check": "format-audio",
+   "status": "PASS",
+   "detail": "audio: aac"
+  },
+  {
+   "check": "audio-duration",
+   "status": "PASS",
+   "detail": "8.5s"
+  },
+  {
+   "check": "speech-coverage",
+   "status": "PASS",
+   "detail": "VAD speech 73%"
+  },
+  {
+   "check": "silence-gaps",
+   "status": "PASS",
+   "detail": "0 gaps >=2s: []"
+  },
+  {
+   "check": "clipping",
+   "status": "PASS",
+   "detail": "no clipping >=0.99 for 5ms+"
+  },
+  {
+   "check": "volume-anomalies",
+   "status": "WARN",
+   "detail": "[(1.0, 'spike', 14.2)]"
+  },
+  {
+   "check": "overlap-regions",
+   "status": "PASS",
+   "detail": "no overlapping-speech regions"
+  },
+  {
+   "check": "voice-match",
+   "status": "PASS",
+   "detail": "expected static, predicted static {'ashes': 11.31, 'cipher': 11.57, 'kiko': 15.67, 'narrator': 12.37, 'onyx': 14.39, 'sombra': 12.67, 'static': 8.27}"
+  },
+  {
+   "check": "frozen-frames",
+   "status": "PASS",
+   "detail": "no frozen region >=3s"
+  },
+  {
+   "check": "glitch-scan",
+   "status": "WARN",
+   "detail": "blocky/glitch frames: [(0.5, ['blocky:2.65']), (1.0, ['blocky:2.83']), (1.5, ['blocky:2.79']), (2.0, ['blocky:2.83']), (2.5, ['blocky:2.88']), (3.0, ['blocky:2.71'])]"
+  },
+  {
+   "check": "grading-shifts",
+   "status": "PASS",
+   "detail": "no grade jumps"
+  },
+  {
+   "check": "still-regions",
+   "status": "PASS",
+   "detail": "motion throughout"
+  },
+  {
+   "check": "camera-shake",
+   "status": "WARN",
+   "detail": "shaky windows: [(0.1, 4.639), (0.9, 5.572), (1.8, 6.575), (2.6, 4.986), (3.4, 2.296), (4.2, 2.586), (5.1, 2.516), (5.9, 2.538), (6.8, 1.328)]"
+  },
+  {
+   "check": "talking-regions",
+   "status": "SKIP",
+   "detail": "no face detected (cartoon art \u2014 MediaPipe is trained on real faces; mouth check inconclusive, not a pass/fail)"
+  },
+  {
+   "check": "ocr-subtitles",
+   "status": "SKIP",
+   "detail": "tesseract binary not installed"
+  },
+  {
+   "check": "ocr-watermark",
+   "status": "SKIP",
+   "detail": "tesseract binary not installed"
+  }
+ ],
+ "summary": {
+  "pass": 11,
+  "warn": 3,
+  "fail": 0,
+  "skip": 3
+ },
+ "verdict": "PASS"
+}

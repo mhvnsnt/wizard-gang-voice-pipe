@@ -1,0 +1,33 @@
+{
+ "gate": "wizard-gang-publish-qc",
+ "inputs": [
+  "/home/hatch/workspace/your_files/wizard-rig-proof-show/cipher_pose_comparison.png"
+ ],
+ "sha256": {
+  "/home/hatch/workspace/your_files/wizard-rig-proof-show/cipher_pose_comparison.png": "28259292ee07f75f3ca87bf20fec2e54992db62a9a17b5c35b6eed7f2f9a9736"
+ },
+ "checks": [
+  {
+   "check": "format-image",
+   "status": "PASS",
+   "detail": ".png \u2014 page-accepted format"
+  },
+  {
+   "check": "image-decode",
+   "status": "PASS",
+   "detail": "1221x900"
+  },
+  {
+   "check": "image-faces",
+   "status": "PASS",
+   "detail": "0 real-face detection(s) (0 is normal for cartoon art \u2014 INFO only)"
+  }
+ ],
+ "summary": {
+  "pass": 3,
+  "warn": 0,
+  "fail": 0,
+  "skip": 0
+ },
+ "verdict": "PASS"
+}

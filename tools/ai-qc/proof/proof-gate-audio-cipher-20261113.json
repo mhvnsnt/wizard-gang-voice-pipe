@@ -1,0 +1,53 @@
+{
+ "gate": "wizard-gang-publish-qc",
+ "inputs": [
+  "/home/hatch/workspace/voice-delivery/voice-cipher-c1-v3.mp3"
+ ],
+ "sha256": {
+  "/home/hatch/workspace/voice-delivery/voice-cipher-c1-v3.mp3": "db1ef172f059d8835ed4ec248db4e0263043e4662bee424228b6c1d0d8317716"
+ },
+ "checks": [
+  {
+   "check": "audio-duration",
+   "status": "PASS",
+   "detail": "7.7s"
+  },
+  {
+   "check": "speech-coverage",
+   "status": "PASS",
+   "detail": "VAD speech 85%"
+  },
+  {
+   "check": "silence-gaps",
+   "status": "PASS",
+   "detail": "0 gaps >=2s: []"
+  },
+  {
+   "check": "clipping",
+   "status": "PASS",
+   "detail": "no clipping >=0.99 for 5ms+"
+  },
+  {
+   "check": "volume-anomalies",
+   "status": "WARN",
+   "detail": "[(1.0, 'drop', -14.9), (5.0, 'drop', -22.3)]"
+  },
+  {
+   "check": "overlap-regions",
+   "status": "PASS",
+   "detail": "no overlapping-speech regions"
+  },
+  {
+   "check": "voice-match",
+   "status": "PASS",
+   "detail": "expected cipher, predicted cipher {'ashes': 11.32, 'cipher': 3.23, 'kiko': 12.91, 'narrator': 11.97, 'onyx': 11.2, 'sombra': 10.8, 'static': 7.79}"
+  }
+ ],
+ "summary": {
+  "pass": 6,
+  "warn": 1,
+  "fail": 0,
+  "skip": 0
+ },
+ "verdict": "PASS"
+}
