@@ -85,6 +85,7 @@ PASS, WARN, FAIL, or SKIP — and a SKIP always carries a reason.
 | `voice-cipher-c1-v3.mp3` (`--expect-voice cipher`) | **PASS** — 6 pass, 1 warn (volume drops at 1.0s/5.0s), 0 fail. Voice-match: expected cipher, predicted cipher. Report: `tools/ai-qc/proof/proof-gate-audio-cipher-20261113.json` (reproduced byte-identically by a second run through `publish_gate.sh`) |
 | `cipher_pose_comparison.png` (`--image`) | **PASS** — 3 pass, 0 fail. `image-faces`: 0 real-face detections — normal for cartoon art, INFO only. Report: `tools/ai-qc/proof/proof-gate-image-cipher-20261113.json` |
 | `static-heyyo-final.mp4` (`--expect-voice static`) | **PASS** — 11 pass, 3 warn, 0 fail, 3 skip. Voice-match: expected static, predicted static. Skips (by design): talking-regions (cartoon, no real face), OCR subtitle + watermark (tesseract missing). Report: `tools/ai-qc/proof/proof-gate-video-static-heyyo-20261113.json` |
+| `static-heyyo-glitch.mp4` (`--expect-voice static`, the pocket-studio glitch render) | **FAIL** — 6 pass, 1 warn, 1 fail, 3 skip. The single FAIL is `audio-load`: `No usable temporary directory found in ['/tmp', '/var/tmp', '/usr/tmp', '/home/hatch']` — the disk quota wall made every temp dir unwritable, so the audio track could not be extracted for checking. **Not a clip defect:** format, frozen-frames, glitch-scan, grading-shifts and still-regions all PASS; camera-shake WARNs as on the source. Two earlier runs of this same gate died with zero output for the same reason (writes swallowed at the report stage). Report: `tools/ai-qc/proof/proof-gate-video-static-heyyo-glitch-20261113.json` |
 
 Calibration notes from the video proof (2026-11-13):
 - `glitch-scan` WARNs on the clean source clip (blocky 2.65–2.88 at
@@ -104,3 +105,11 @@ Calibration notes from the video proof (2026-11-13):
 3. **Voice refs are local** — `--ref-dir` defaults to the operator's
    `~/workspace/voice-delivery`; on another machine pass `--ref-dir` with
    the voice reference files, or voice-match SKIPs.
+4. **Disk quota wall vs temp files** — the gate extracts video audio via
+   a temp file (`audio_qc.extract_audio`). When the VM's quota wall is
+   up, `/tmp` (and every other temp dir) becomes unwritable and the gate
+   FAILs on `audio-load: No usable temporary directory found`. That FAIL
+   means the environment, not the asset — retry when the wall clears, or
+   set `TMPDIR` to a writable location. (Proven 2026-11-13: the glitch
+   clip's gate FAILed this way while all its visual checks passed, and a
+   3 KB test write landed 0 bytes at the same hour despite 36 GB free.)
