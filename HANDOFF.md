@@ -1,7 +1,7 @@
 # HANDOFF — wizard-gang-voice-pipe
 
-**Last updated: 2026-11-22 (America/New_York).**
-**Repo:** `mhvnsnt/wizard-gang-voice-pipe` (PRIVATE), default branch `main`.
+**Last updated: 2026-11-23 (America/New_York).**
+**Repo:** `mhvnsnt/wizard-gang-voice-pipe` (PRIVATE), default branch `main`, main tip 8030efc (#8, 2026-11-22).
 **Purpose of this file:** any agent that picks up work here reads this FIRST, then the linked docs. It states what we've done, where we're at, and what we're working toward — so the owner can say "go to this repo, pick up the work" and you just know. Update this file in the same PR whenever the state changes (add, don't delete).
 
 ## 1. What this repo is
@@ -13,10 +13,11 @@ Characters and their voice basis: `static` — Enzo Amore (gruff), exaggeration 
 ## 2. Where we're at
 
 ### DONE
+- **This HANDOFF.md landed (2026-11-22, PR #8 merged, 8030efc — main tip).** The repo pickup doc is on main. (CORRECTION: the "voice-pipe tip 8030efc is PR #8, not #7" note — #7 was the Phase 3a QC gate, ee38091; #8 is the handoff landing on top of it.)
 - **Pipeline working (since 2026-10-09):** README runbook, `scripts/render_voice.py`, `requirements.txt`, GitHub Actions workflow (`.github/`), `render-queue.json`. Model weights (~3.5 GB) download from HuggingFace `ResembleAI/chatterbox` on first run.
 - **Queue work (2026-10-11):** "Queue Onyx H1 TEMP line" — Onyx lines were being queued here.
 - **No-data-loss rules (2026-10-14):** merged as PR #4.
-- **Phase 3a pre-publish QC gate (2026-11-15, `ee38091`):** last commit on main. Last push 2026-11-15.
+- **Phase 3a pre-publish QC gate (2026-11-15, PR #7 merged, `ee38091`).** (This bullet previously said it was the last commit on main — superseded by PR #8, 8030efc, above.)
 
 ### IN PROGRESS
 - **Open PR #5 (2026-10-17, unmerged):** "law: ANTI-CLOBBER LAW (owner 2026-10-17)", branch `law/anti-clobber-20261017`.
