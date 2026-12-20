@@ -1,19 +1,19 @@
 {
  "character": "jerome",
- "exaggeration": "0.70",
- "cfg_weight": "0.5",
+ "exaggeration": "0.80",
+ "cfg_weight": "0.35",
  "lines": [
   {
-   "label": "v2-line1",
-   "text": "Yeah... it's Jerome. I don't chase the wave, the wave chase me. Straight up!"
+   "label": "v3-line1",
+   "text": "Yeaaah... it's Jerome, yeah. I don't chase the wave, nah... the wave chase me. Straight up!"
   },
   {
-   "label": "v2-line2",
-   "text": "Diamonds dancing, city lights... we outside tonight, yeah!"
+   "label": "v3-line2",
+   "text": "Diamonds dancin', city lights glowin'... we outside tonight, yeah, yeah!"
   },
   {
-   "label": "v2-line3",
-   "text": "They counted me out... now look at the scoreboard. Yeah, yeah!"
+   "label": "v3-line3",
+   "text": "They counted me out, yeah... now look at the scoreboard. We up! Straight up!"
   }
  ]
 }
