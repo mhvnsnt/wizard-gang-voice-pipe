@@ -34,6 +34,7 @@ CHARACTER_REFS = {
     "aaron-ruben": REPO_ROOT / "refs" / "aaron-ruben-ref.m4a",
     "narrator": REPO_ROOT / "refs" / "billsaber-ref.wav",
     "onyx": REPO_ROOT / "refs" / "onyx-ref.wav",
+    "jerome": REPO_ROOT / "refs" / "jerome-ref.wav",
 }
 
 # Default render params per character (tuned by owner)
@@ -43,6 +44,7 @@ CHARACTER_DEFAULTS = {
     "aaron-ruben": {"exaggeration": 0.50, "cfg_weight": 0.5},
     "narrator": {"exaggeration": 0.50, "cfg_weight": 0.7},
     "onyx": {"exaggeration": 0.35, "cfg_weight": 0.5},
+    "jerome": {"exaggeration": 0.70, "cfg_weight": 0.5},
 }
 
 

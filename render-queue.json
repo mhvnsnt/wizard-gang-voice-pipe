@@ -1,1 +1,19 @@
-{"character":"onyx","text":"We are adjourning nothing. We haven't started.","exaggeration":"0.35","cfg_weight":"0.5","label":"h1-temp"}
+{
+ "character": "jerome",
+ "exaggeration": "0.70",
+ "cfg_weight": "0.5",
+ "lines": [
+  {
+   "label": "v2-line1",
+   "text": "Yeah... it's Jerome. I don't chase the wave, the wave chase me. Straight up!"
+  },
+  {
+   "label": "v2-line2",
+   "text": "Diamonds dancing, city lights... we outside tonight, yeah!"
+  },
+  {
+   "label": "v2-line3",
+   "text": "They counted me out... now look at the scoreboard. Yeah, yeah!"
+  }
+ ]
+}
